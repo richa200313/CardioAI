@@ -1,0 +1,101 @@
+Columns:
+['Email Address', 'Name', 'Age', 'Gender', 'gender2', 'Height_cm', 'Weight_kg', 'occupation_encoded', 'Hypertension', 'systolic_bp', 'diastolic_bp', 'total_cholesterol', 'blood_sugar', 'heart_rate', 'diabetic_encoded', 'smoking_encoded', 'If smoker, cigarettes per day', 'alcohol_encoded', 'physical_activity', 'Average Sleep Duration', 'Stress Level (Self-Assessment)', 'diet_type', 'Steps in a day', 'family_history', 'diagnosed_before']
+
+Missing values:
+Email Address                     0
+Name                              0
+Age                               0
+Gender                            0
+gender2                           0
+Height_cm                         0
+Weight_kg                         0
+occupation_encoded                0
+Hypertension                      0
+systolic_bp                       0
+diastolic_bp                      0
+total_cholesterol                 0
+blood_sugar                       0
+heart_rate                        0
+diabetic_encoded                  0
+smoking_encoded                   0
+If smoker, cigarettes per day     0
+alcohol_encoded                   0
+physical_activity                 0
+Average Sleep Duration            0
+Stress Level (Self-Assessment)    0
+diet_type                         0
+Steps in a day                    0
+family_history                    0
+diagnosed_before                  0
+dtype: int64
+
+Data Types:
+Email Address                      object
+Name                               object
+Age                                 int64
+Gender                             object
+gender2                             int64
+Height_cm                         float64
+Weight_kg                          object
+occupation_encoded                  int64
+Hypertension                        int64
+systolic_bp                         int64
+diastolic_bp                        int64
+total_cholesterol                 float64
+blood_sugar                         int64
+heart_rate                          int64
+diabetic_encoded                    int64
+smoking_encoded                     int64
+If smoker, cigarettes per day      object
+alcohol_encoded                     int64
+physical_activity                   int64
+Average Sleep Duration             object
+Stress Level (Self-Assessment)      int64
+diet_type                           int64
+Steps in a day                      int64
+family_history                      int64
+diagnosed_before                    int64
+dtype: object
+
+First row sample:
+  Email Address: dogravaneeta@gmail.com
+  Name: Vaneeta Dogra
+  Age: 53
+  Gender: Female
+  gender2: 0
+  Height_cm: 154.94
+  Weight_kg: 64
+  occupation_encoded: 2
+  Hypertension: 0
+  systolic_bp: 130
+  diastolic_bp: 80
+  total_cholesterol: 168.5
+  blood_sugar: 80
+  heart_rate: 60
+  diabetic_encoded: 0
+  smoking_encoded: 0
+  If smoker, cigarettes per day: 0
+  alcohol_encoded: 0
+  physical_activity: 0
+  Average Sleep Duration: 5–6
+  Stress Level (Self-Assessment): 7
+  diet_type: 0
+  Steps in a day: 10000
+  family_history: 1
+  diagnosed_before: 0
+
+Unique values in small categorical columns:
+  Gender: ['Male' 'Female']
+  gender2: [1 0]
+  occupation_encoded: [0 1 2]
+  Hypertension: [0 1]
+  diabetic_encoded: [0 1]
+  smoking_encoded: [0 2 1]
+  If smoker, cigarettes per day: [0 20 '2-3' 10 '1-2' '5-10' 2]
+  alcohol_encoded: [1 0 2]
+  physical_activity: [0 1 2 3]
+  Average Sleep Duration: ['5–6' '7–8' 5 8 'Less than 5']
+  Stress Level (Self-Assessment): [ 6  2 10  8  7  5  1  3  4  9]
+  diet_type: [0 1 2]
+  family_history: [0 1]
+  diagnosed_before: [0 1]
