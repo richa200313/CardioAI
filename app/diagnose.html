@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioAI — Heart Risk Intelligence</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #FF6B8A;
+      --rose-deep: #E84068;
+      --blush: #FFE4EC;
+      --cream: #FFF7F9;
+      --card: #ffffff;
+      --text: #2D1B2E;
+      --muted: #8A6A76;
+      --teal: #2EC4B6;
+      --teal-light: #E0FAF8;
+      --shadow: 0 8px 40px rgba(232, 64, 104, 0.10);
+      --radius: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(255, 247, 249, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 107, 138, 0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo span {
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--rose-deep);
+    }
+
+    .diagnose-section {
+      padding: 100px 24px 120px;
+      background: linear-gradient(180deg, var(--cream) 0%, #FFF0F4 100%);
+      position: relative;
+      z-index: 1;
+      min-height: calc(100vh - 80px);
+      /* Fill screen minus footer approx */
+    }
+
+    .diagnose-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      margin-top: 40px;
+    }
+
+    .diagnose-card {
+      background: #fff;
+      border-radius: 32px;
+      padding: 56px 48px;
+      box-shadow: 0 24px 80px rgba(232, 64, 104, .12);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+      border: 1px solid rgba(255, 107, 138, .12);
+      margin-top: 24px;
+    }
+
+    @media(max-width:900px) {
+      .diagnose-card {
+        grid-template-columns: 1fr;
+        padding: 36px 24px;
+      }
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .78rem;
+      color: var(--rose-deep);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .section-title em {
+      color: var(--rose-deep);
+      font-style: italic;
+    }
+
+    .diagnose-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .diagnose-text p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-size: .97rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .95rem;
+      color: var(--text);
+    }
+
+    .feature-list li .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-weight: 700;
+    }
+
+    .form-panel {
+      background: var(--blush);
+      border-radius: 24px;
+      padding: 36px 32px;
+      border: 1px solid rgba(255, 107, 138, .18);
+    }
+
+    .form-panel h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 22px;
+      color: var(--rose-deep);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media(max-width:600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .form-group input,
+    .form-group select {
+      background: #fff;
+      border: 1px solid rgba(255, 107, 138, .22);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      color: var(--text);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--rose-deep);
+      box-shadow: 0 0 0 3px rgba(232, 64, 104, .12);
+    }
+
+    .diagnose-btn {
+      width: 100%;
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--rose-deep), #FF6B8A);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(232, 64, 104, .35);
+      transition: transform .2s, box-shadow .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .diagnose-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(232, 64, 104, .45);
+    }
+
+    .diagnose-btn .icon {
+      font-size: 1.2rem;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      border-left: 4px solid var(--teal);
+      text-align: left;
+      animation: fadeSlide .4s both;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-box .result-label {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 6px;
+    }
+
+    .result-box .result-text {
+      font-size: .95rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 24px;
+      color: var(--muted);
+      font-size: .85rem;
+      border-top: 1px solid rgba(255, 107, 138, .12);
+      background: var(--cream);
+      position: relative;
+      z-index: 1;
+    }
+
+    footer strong {
+      color: var(--rose-deep);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-logo">♥ Cardio<span>AI</span></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#why">Why It Matters</a>
+    </div>
+  </nav>
+
+  <section id="diagnose" class="diagnose-section">
+    <div class="diagnose-inner">
+      <p class="section-label">Risk Assessment Tool</p>
+      <h2 class="section-title">Ready to check your <em>heart health?</em></h2>
+
+      <div class="diagnose-card">
+        <div class="diagnose-text">
+          <h2>Your personalised<br />Cardiovascular Risk Score</h2>
+
+          <ul class="feature-list">
+            <li><span class="check">✓</span> Instant precision prediction via REST API</li>
+            <li><span class="check">✓</span> Analyses 16 clinical risk factors together</li>
+            <li><span class="check">✓</span> Live percentage probability</li>
+          </ul>
+        </div>
+
+        <div class="form-panel">
+          <h3>🩺 Clinical Inputs</h3>
+
+          <div class="form-row">
+            <div class="form-group"><label>Age</label><input type="number" id="age" placeholder="e.g. 45" /></div>
+            <div class="form-group"><label>Sex</label><select id="sex">
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+              </select></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Occupation</label><select id="occupation">
+                <option value="0">Sedentary</option>
+                <option value="1" selected>Moderate</option>
+                <option value="2">Active</option>
+              </select></div>
+            <div class="form-group"><label>Family History</label><select id="family_history">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Diabetic</label><select id="diabetic">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select></div>
+            <div class="form-group"><label>Hypertension</label><select id="hypertension">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Systolic BP (mm Hg)</label><input type="number" id="systolic_bp"
+                placeholder="e.g. 120" /></div>
+            <div class="form-group"><label>Diastolic BP (mm Hg)</label><input type="number" id="diastolic_bp"
+                placeholder="e.g. 80" /></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Heart Rate (bpm)</label><input type="number" id="heart_rate"
+                placeholder="e.g. 72" /></div>
+            <div class="form-group"><label>Blood Sugar (mg/dL)</label><input type="number" id="blood_sugar"
+                placeholder="e.g. 90" /></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Total Cholesterol (mg/dL)</label><input type="number" id="total_cholesterol"
+                placeholder="e.g. 180" /></div>
+            <div class="form-group"><label>Stress Level (1-10)</label><input type="number" id="stress_level" min="1"
+                max="10" placeholder="e.g. 5" /></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Physical Activity</label><select id="physical_activity">
+                <option value="0">None</option>
+                <option value="1">Low</option>
+                <option value="2">Moderate</option>
+                <option value="3">High</option>
+              </select></div>
+            <div class="form-group"><label>Diet Type</label><select id="diet_type">
+                <option value="0">Mixed Diet</option>
+                <option value="1">Fast Food</option>
+                <option value="2">Healthy</option>
+              </select></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Smoking</label><select id="smoking">
+                <option value="0">Never</option>
+                <option value="1">Former</option>
+                <option value="2">Current</option>
+              </select></div>
+            <div class="form-group"><label>Alcohol</label><select id="alcohol">
+                <option value="0">Never</option>
+                <option value="1">Occasional</option>
+                <option value="2">Weekly</option>
+                <option value="3">Daily</option>
+              </select></div>
+          </div>
+
+          <button class="diagnose-btn" onclick="diagnose()">
+            <span class="icon">♥</span> Analyse My Heart Risk
+          </button>
+          <div class="result-box" id="resultBox">
+            <div class="result-label" id="resultLabel">Result</div>
+            <div class="result-text" id="resultText"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with ♥ by <strong>CardioAI</strong> — Powered by your trained K-Nearest Neighbors model.
+  </footer>
+
+  <script>
+    async function diagnose() {
+      const btn = document.querySelector('.diagnose-btn');
+      btn.innerHTML = 'Analyzing...';
+
+      const payload = {
+        age: document.getElementById('age').value || 45,
+        sex: document.getElementById('sex').value,
+        occupation: document.getElementById('occupation').value,
+        systolic_bp: document.getElementById('systolic_bp').value || 120,
+        diastolic_bp: document.getElementById('diastolic_bp').value || 80,
+        heart_rate: document.getElementById('heart_rate').value || 72,
+        diabetic: document.getElementById('diabetic').value,
+        hypertension: document.getElementById('hypertension').value,
+        family_history: document.getElementById('family_history').value,
+        blood_sugar: document.getElementById('blood_sugar').value || 90,
+        total_cholesterol: document.getElementById('total_cholesterol').value || 180,
+        physical_activity: document.getElementById('physical_activity').value,
+        smoking: document.getElementById('smoking').value,
+        alcohol: document.getElementById('alcohol').value,
+        diet_type: document.getElementById('diet_type').value,
+        stress_level: document.getElementById('stress_level').value || 5
+      };
+
+      try {
+        const res = await fetch('http://localhost:5000/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        btn.innerHTML = '<span class="icon">♥</span> Analyse My Heart Risk';
+
+        if (data.error) {
+          showResult('⚠️ Error', data.error, '#FFA07A');
+          return;
+        }
+
+        const prob = data.risk_percentage.toFixed(1);
+
+        if (data.prediction === 1) {
+          showResult('🔴 Elevated Risk', `Our newly trained AI model predicts an elevated cardiovascular risk (Probability: <strong>${prob}%</strong>). We strongly recommend consulting a cardiologist soon for a comprehensive evaluation.`, '#E84068');
+        } else {
+          showResult('🟢 Low Risk', `Our newly trained AI model predicts a low cardiovascular risk (Probability: <strong>${prob}%</strong>). Keep up your healthy lifestyle!`, '#2EC4B6');
+        }
+      } catch (e) {
+        btn.innerHTML = '<span class="icon">♥</span> Analyse My Heart Risk';
+        showResult('⚠️ Connection Error', 'Could not connect to the ML API. Make sure the Flask backend is running on port 5000.', '#FFA07A');
+      }
+    }
+
+    function showResult(label, msg, color) {
+      const box = document.getElementById('resultBox');
+      document.getElementById('resultLabel').textContent = label;
+      document.getElementById('resultLabel').style.color = color;
+      document.getElementById('resultText').innerHTML = msg;
+      box.style.borderLeftColor = color;
+      box.classList.add('show');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+
+</html>
